@@ -6,16 +6,18 @@ from transformers import PreTrainedTokenizerBase, PreTrainedModel
 
 
 class LoadingInterface(ABC):
+    """
+    Model Component Loading Feature Interface
+    """
+
     @abstractmethod
     def __init__(self, model: PreTrainedModel, tokenizer: PreTrainedTokenizerBase):
         ...
 
     @classmethod
     @abstractmethod
-    def load(
-            cls,
-            model_referencing: str | Path,
-            local_only: bool = True,
-            cache: str | Path = None
-    ) -> Self:
+    def load(cls, model_referencing: str | Path) -> Self:
+        """
+        Loads the model components and initializes itself using them.
+        """
         ...
