@@ -1,6 +1,10 @@
 from pathlib import Path
 
-import thinking as think
+from thinking.model_capabilities import Loading
+
+
+class Model(Loading):
+    pass
 
 
 def test(model_reference, cache = None):
@@ -9,13 +13,13 @@ def test(model_reference, cache = None):
     and charging without download (after a download has been performed).
     """
 
-    think.Model.load(
+    Model.load(
         model_reference,
         local_only=False,  # allows downloading
         cache=cache,
     )  # verifies that the model exists locally
 
-    think.Model.load(
+    Model.load(
         model_reference,
         local_only=True,  # offline loading
         cache=cache,
