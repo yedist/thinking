@@ -1,6 +1,11 @@
 from pathlib import Path
 
 import thinking as think
+from thinking.model_capabilities import Loading, Thinking
+
+
+class Model(Loading, Thinking):
+    pass
 
 
 def test(model):
@@ -13,7 +18,7 @@ def test(model):
 
 
 if __name__ == '__main__':
-    qwen = think.Model.load(
+    qwen = Model.load(
         "Qwen/Qwen3-0.6B",
         cache = Path(__file__).resolve().parent / "temp_cache"
     )
